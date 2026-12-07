@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - '**.html' # Only triggers if an HTML file is added or modified
+      - '**.html'
 
 permissions:
   contents: read
@@ -34,12 +34,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name:
+      - name: Prepare site files
         run: |
-           mkdir _site
-           cp index.html _site/ 
+          mkdir _site
+          cp index.html _site/
 
-      - name: setup Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Upload site files
@@ -50,4 +50,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
